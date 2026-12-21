@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 300px; margin: 0; padding: 14px; background: #0f1117; color: #e7e8ef;
+      font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .brand { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+    .mark { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg,#8b5cf6,#5b21b6); font-weight: 800; }
+    h1 { font-size: 16px; margin: 0; }
+    .muted { color: #8b90a3; }
+    .channel { margin: 10px 0; padding: 10px; border: 1px solid #262b3a; border-radius: 9px;
+      background: #151822; min-height: 20px; }
+    .channel b { color: #a78bfa; }
+    button { width: 100%; border: 1px solid #2a3042; border-radius: 8px; background: #1b1f2b;
+      color: #e7e8ef; padding: 9px 10px; font: inherit; cursor: pointer; margin-top: 7px; }
+    button.primary { background: linear-gradient(135deg,#8b5cf6,#6d28d9); border-color: transparent;
+      font-weight: 600; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .foot { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+    a { color: #a78bfa; text-decoration: none; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="brand"><div class="mark">f</div><h1>freerino</h1></div>
+  <div class="muted">Панель истории на Twitch и быстрый переход в приложение.</div>
+  <div id="channel" class="channel muted">Проверяю вкладку…</div>
+  <button id="open" class="primary" disabled>Открыть в freerino</button>
+  <button id="settings">Настройки</button>
+  <div class="foot"><span class="muted" id="app"></span><a id="options" href="#">app URL</a></div>
+  <script src="popup.js"></script>
+</body>
+</html>

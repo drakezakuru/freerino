@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>freerino — настройки расширения</title>
+  <style>
+    body { max-width: 560px; margin: 40px auto; padding: 0 18px; background: #0f1117; color: #e7e8ef;
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    h1 { font-size: 22px; }
+    p { color: #8b90a3; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin: 18px 0; }
+    .row.check { flex-direction: row; align-items: center; gap: 10px; color: #e7e8ef; }
+    .row.check input { width: 16px; height: 16px; padding: 0; accent-color: #8b5cf6; }
+    input { background: #0b0d12; border: 1px solid #2a3042; border-radius: 8px; padding: 10px 12px;
+      color: inherit; font: inherit; }
+    input:focus { outline: none; border-color: #8b5cf6; }
+    button { border: 1px solid transparent; border-radius: 8px; padding: 9px 16px; font: inherit;
+      background: linear-gradient(135deg,#8b5cf6,#6d28d9); color: white; font-weight: 600; cursor: pointer; }
+    .status { color: #34d399; min-height: 20px; }
+    code { background: #151822; padding: 2px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>freerino companion</h1>
+  <p>Расширение показывает историю чата в панели на Twitch и открывает полный freerino по кнопке.
+    Для работы должен быть запущен локальный сервер:</p>
+  <p><code>cd freerino/app && bun run dev</code></p>
+  <label class="row">
+    <span>Адрес freerino</span>
+    <input id="appUrl" type="url" placeholder="http://localhost:3124" />
+  </label>
+  <label class="row">
+    <span>Twitch Client ID (для входа по коду и модерации)</span>
+    <input id="clientId" type="text" placeholder="client_id из Twitch Developer Console" />
+  </label>
+  <label class="row check">
+    <input id="dockChat" type="checkbox" />
+    <span>Заменить нативный чат Twitch панелью freerino</span>
+  </label>
+  <label class="row check">
+    <input id="nativeHost" type="checkbox" />
+    <span>Отправлять текущий канал в native host freerino</span>
+  </label>
+  <p>В dock-режиме панель накрывает колонку чата и делает её инертной; нативный чат снова
+    появится, если закрыть панель крестиком. Native host ставится через
+    <code>native-host/install.sh</code>.</p>
+  <button id="save">Сохранить</button>
+  <div id="status" class="status"></div>
+  <p>Client Type приложения — Public. Redirect URI не нужен: используется Device Code Flow.
+    Для модерации нужны scopes <code>moderator:manage:banned_users</code> и
+    <code>moderator:manage:chat_messages</code>. После сохранения перезагрузи вкладку Twitch.</p>
+  <script src="options.js"></script>
+</body>
+</html>

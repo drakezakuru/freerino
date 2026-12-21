@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "freerino companion",
+  "version": "0.2.0",
+  "description": "Замена чата Twitch панелью freerino: история, live, эмоуты, reply и модерация",
+  "permissions": [
+    "storage",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3124/*",
+    "http://localhost:3124/*",
+    "https://api.twitch.tv/*",
+    "https://id.twitch.tv/*",
+    "https://www.twitch.tv/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "freerino",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "freerino@local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

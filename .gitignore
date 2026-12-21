@@ -1,0 +1,52 @@
+# Node / Tauri / Rust
+node_modules/
+dist/
+dist-ssr/
+target/
+src-tauri/target/
+*.node
+*.rs.bk
+
+# Build artifacts
+build/
+out/
+release/
+*.AppImage
+*.deb
+*.rpm
+*.dmg
+*.msi
+*.exe
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local config, secrets, logs
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+settings.local.json
+freerino-data/
+logs/
+cache/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Research downloads (raw third-party files)
+research/_raw/
+research/_downloads/
+
+# freerino local caches (public chat data, not for commit)
+app/data/history/
+app/data/badges/

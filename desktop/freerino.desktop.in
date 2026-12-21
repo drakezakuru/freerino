@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=freerino
+Comment=Свободный чат-клиент Twitch
+Exec=@ROOT@/desktop/freerino.sh
+Icon=freerino
+Terminal=false
+Categories=Network;Chat;InstantMessaging;
+Keywords=twitch;chat;freerino;
